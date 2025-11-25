@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="medicare+ best medical plateform">
+<title>Médecins - MediCare+</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+          /* ======================================== */
+   
+        #formations {
+            padding: 0rem 3rem;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-header .tag {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+
+        .formations-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .formation-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .formation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .formation-card .image {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .formation-card .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .formation-card:hover .image img {
+            transform: scale(1.1);
+        }
+
+        .formation-card .content {
+            padding: 2rem;
+        }
+
+        .formation-card .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .formation-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        .formation-card h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2563EB;
+            margin-bottom: 1rem;
+        }
+
+        .formation-card p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .formation-card .learn-more {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .formation-card .learn-more:hover {
+            gap: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+        .formations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+        #formations {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+</style>
+
+</head>
+<body class="transition-colors duration-500">
+
+<nav id="navbar" class="bg-white shadow-sm transition-colors duration-500 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">MédiCare+</div>
+    <div class="hidden md:flex space-x-8">
+      <a href="acceuil.html" class="text-gray-600 hover:text-blue-600 transition-colors">Accueil</a>
+      <a href="med.html" class="text-blue-600 font-semibold">Médecins</a>
+      <a href="rendez-vous.html" class="text-gray-600 hover:text-blue-600 transition-colors">Rendez-vous</a>
+      <a href="suivi.html" class="text-gray-600 hover:text-blue-600 transition-colors">Suivi Santé</a>
+    </div>
+    <div class="flex items-center space-x-4">
+      <div id="toggleDark" class="w-16 h-8 bg-gradient-to-r from-yellow-300 to-blue-500 rounded-full relative cursor-pointer transition-all duration-300 shadow-md hover:shadow-lg">
+        <div id="toggleThumb" class="w-7 h-7 bg-white rounded-full absolute top-0.5 left-0.5 flex items-center justify-center text-sm transition-transform duration-300 shadow-md">☀️</div>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden text-blue-600 text-2xl">☰</button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 space-y-2">
+    <a href="acceuil.html" class="block text-gray-600 hover:text-blue-600 py-2">Accueil</a>
+    <a href="med.html" class="block text-blue-600 font-semibold py-2">Médecins</a>
+    <a href="rendez-vous.html" class="block text-gray-600 hover:text-blue-600 py-2">Rendez-vous</a>
+    <a href="suivi.html" class="block text-gray-600 hover:text-blue-600 py-2">Suivi Santé</a>
+  </div>
+</nav>
+
+<div class="max-w-7xl mx-auto px-6 py-12 space-y-12">
+
+  <div id="heroSection" class="rounded-3xl shadow-2xl overflow-hidden transition-all duration-500 p-12 text-center" style="background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%);">
+    <div class="text-8xl mb-6 animate-bounce">👨‍⚕️</div>
+    <h1 class="text-5xl font-bold mb-4 text-blue-900">Nos Médecins Experts</h1>
+    <p class="text-xl text-blue-800">Trouvez le spécialiste qu'il vous faut pour votre santé</p>
+  </div>
+
+  <div id="filterSection" class="rounded-2xl p-6 shadow-lg bg-white/80 backdrop-blur-sm transition-colors duration-500">
+    <div class="flex flex-wrap gap-4 items-center justify-center" id="specialiteList">
+      <span class="text-blue-900 font-semibold text-lg">Nos spécialités :</span>
+
+      <!-- <button data-specialty="cardiologie" class="filter-btn px-6 py-3 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 shadow-md font-medium"> Cardiologie</button> -->
+   
+    </div>
+  </div>
+
+  <div class="flex justify-between items-center">
+    <div>
+      <h2 class="text-3xl font-bold text-blue-900">Liste des Médecins</h2>
+      <p id="resultCount" class="mt-2 text-blue-700 text-lg"></p>
+    </div>
+  </div>
+
+  <div id="doctorsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+
+
+         <section id="formations">
+        <div class="formations-grid" id="doctorList">
+            <!-- <div class="formation-card" >
+               <div class="image">
+                    <img src="../devweb.jpg" alt="Lorem">
+                </div>
+                <div class="content">
+                    <h3>AYOUB EL AYOUK</h3>
+                    <h4>DEntist dovotoe</h4>
+                    <p>Mon parcours à YouCodedevweb.jpgdevweb.jpgdevweb.jpgdevweb.jpg</p>
+                </div>
+            </div> -->
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+</div>
+
+<footer id="footer" class="mt-16 p-8 text-center transition-colors duration-500 bg-sky-50">
+  <p class="text-blue-800">© 2025 MediCare+. Tous droits réservés.</p>
+</footer>
+
+
+<script src="../asstets/js/medecins.js"></script>
+</body>
+</html>
