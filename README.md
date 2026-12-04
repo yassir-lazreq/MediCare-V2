@@ -1,3 +1,7 @@
+## Overview
+
+HTML/JS front-end prototype with role-based user management and a live GitHub Pages demo.
+
 #medi care - Medical Care Management System
 
 ## Overview
